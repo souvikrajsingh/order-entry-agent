@@ -57,6 +57,67 @@ def create_order(customer_id, items, status):
         "status" : status,
     }
 
+TOOLS = [
+    {
+        "type" : "function",
+        "function" : {
+            "name" : "find_customer",
+            "description" : "Look up a customer by the email address the order came from.",
+            "parameters" : {
+                "type" : "object",
+                "properties": {
+                    "email" : {"type" : "string" , "description" : "Sender's email address"}
+                },
+                "required" : ["email"],
+            }
+        }
+    },
+    {
+        "type" : "function",
+        "function" : {
+            "name" : "match_product",
+            "description" : "Search the product catalog by name or code. Return all matches. If more than one matches, the product is ambiguous.",
+            "parameters" : {
+                "type" : "object",
+                "properties": {
+                    "search_text" : {"type" : "string" , "description" : "Product name or code to search for as written in the email"}
+                },
+                "required" : ["search_text"],
+            }
+        }
+    },
+    {
+        "type" : "function",
+        "function" : {
+            "name" : "check_stock",
+            "description" : "Check whether there is enough stock of one product for the requested quantity.",
+            "parameters" : {
+                "type" : "object",
+                "properties": {
+                    "product_id" : {"type" : "integer", "description": "ID of the product to check"},
+                    "quantity" : {"type" : "integer", "description": "Requested quantity to check against stock"}
+                },
+                "required" : ["product_id", "quantity"],
+            }
+        }
+    },
+    {
+        "type" : "function",
+        "function" : {
+            "name" : "create_order",
+            "description" : "Save the order. Use status 'draft_order' if everything is clear and in stock otherwise, 'flag_for_human'.",
+            "parameters" : {
+                "type" : "object",
+                "properties": {
+                    "customer_id": {"type": "integer",  'description': 'ID of the customer placing the order'},
+                    'items': {'type': 'array', 'items': {'type': 'object', 'properties': {'product_id': {'type': 'integer'}, 'quantity': {'type': 'integer'}}, 'required': ['product_id', 'quantity']}, 'description': 'List of items in the order'},
+                    'status': {'type': 'string', 'enum': ['draft_order', 'flag_for_human'], 'description': 'Status of the order'}
+                },
+                'required': ['customer_id', 'items', 'status']
+            }
+        }
+    }
+]
 if __name__ == "__main__":
     # print(find_customer('ravi@saktifab.in'))
     # print(find_customer('ravi56@saktifab.in'))
