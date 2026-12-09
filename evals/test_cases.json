@@ -1,21 +1,10 @@
 [
     {
         "id":"order_1",
-        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 steel L brackets and 50 hinges 35mm to our Pune plant",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
         "expected": {
             "customer" : "Shakti Fab",
-            "items" : [
-                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
-                {"product": "Steel L-Bracket 25mm" , "quantity" : 100}s
-            ],
-            "decision" : "draft_order"
-        }
-    },
-    {
-        "id":"order_2",
-        "email": "Hi, this is Rakesh from Empower Labs. Please send 200 steel L brackets and 50 hinges 35mm to our Pune plant",
-        "expected": {
-            "customer" : "Empower Lab",
             "items" : [
                 {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
                 {"product": "Hinge 35mm" , "quantity" : 50}
@@ -28,7 +17,72 @@
         }
     },
     {
+        "id":"order_2",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
+                {"product": "Hinge 35mm" , "quantity" : 50}
+            ],
+            "decision" : "flag_for_human",
+            "assume_stock" : {
+                "Steel L-Bracket 19 mm" : 10,
+                "Hinge 35mm" : 100
+            }
+        }
+    },
+    {
         "id":"order_3",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
+                {"product": "Hinge 35mm" , "quantity" : 50}
+            ],
+            "decision" : "flag_for_human",
+            "assume_stock" : {
+                "Steel L-Bracket 19 mm" : 1000,
+                "Hinge 35mm" : 10
+            }
+        }
+    },
+    {
+        "id":"order_4",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 111 Steel L-Brcket 19mm and 50 Hinge 35mm to our Pune plant",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
+                {"product": "Hinge 35mm" , "quantity" : 50}
+            ],
+            "decision" : "draft_order",
+            "assume_stock" : {
+                "Steel L-Bracket 19 mm" : 1000,
+                "Hinge 35mm" : 10
+            }
+        }
+    },
+    {
+        "id":"order_2",
+        "from": "rakesh@empower.in",
+        "email": "Hi, this is Rakesh from Empower Lab. Please send 200 Steel L-Bracket 19mm and 50 hinges 35mm to our Pune plant",
+        "expected": {
+            "customer" : "Empower Lab",
+            "items" : [
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
+                {"product": "Hinge 35mm" , "quantity" : 50}
+            ],
+            "decision" : "draft_order"
+        }
+    },
+    {
+        "id":"order_3",
+        "from": "orders@metrotools.in",
         "email": "Hi, this is Michael Cunningham from Lonergan. Please send steel L brackets and 50 hinges 35mm to our Pune plant",
         "expected": {
             "customer" : "Lonergan",
