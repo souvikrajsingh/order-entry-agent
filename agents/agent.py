@@ -1,8 +1,8 @@
 
 import json
 from decimal import Decimal
-from llm import chat
-from tools import (
+from .llm import chat
+from .tools import (
     TOOLS,
     find_customer,
     match_product,

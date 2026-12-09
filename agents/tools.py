@@ -14,9 +14,11 @@ def find_customer(email):
 
 def match_product(search_text):
     with psycopg.connect(DB_URL) as conn:
-        rows = conn.execute("SELECT id ,code, name, price, stock FROM products WHERE name ILIKE %s OR code ILIKE %s",
-                            (f"%{search_text}%",f"%{search_text}%")).fetchall()
-        print("rows" , rows)
+        rows = conn.execute("""SELECT id ,code, name, price, stock FROM products 
+                            WHERE to_tsvector('english', name) @@ plainto_tsquery('english' , %s) 
+                            OR code ILIKE %s """,  
+                            (search_text , search_text),).fetchall()
+    print("rows" , rows)
     matches = [{"id": row[0], "code": row[1], "name": row[2] , "price": row[3], "stock": row[4]} for row in rows]
     return {"count" : len(matches) , "matches" : matches}
 
